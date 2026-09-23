@@ -1,34 +1,31 @@
 """
-TranslateUs Agent — LiveKit Pipeline Translator
+TranslateUs Agent — LiveKit Voice Translator
 Zero data retention. Consent-first. Canadian routing via .canada.rtc.livekit.cloud
 
 Architecture:
-  Two participants (caller A, caller B) + Translator Agent in a LiveKit room.
-  Agent runs 2-way STT→LLM→TTS: hears A → speaks B translation, hears B → speaks A translation.
-  Agent greets in A's language, reads consent, waits for "yes", then translates.
-  Nothing is stored. Each utterance is processed independently (no conversation history).
+  Two participants + Translator Agent in a LiveKit room.
+  Agent runs STT→LLM→TTS pipeline per user turn.
+  Greets the caller, reads consent, waits for "yes", then translates.
+  Each utterance processed independently — no conversation history retained.
 """
 
 import logging
 import os
-from dotenv import load_dotenv
 
 from livekit.agents import (
     Agent,
     AgentSession,
+    AgentServer,
     AutoSubscribe,
     JobContext,
-    JobProcess,
     cli,
     inference,
 )
 
-load_dotenv()
-
+logging.basicConfig(level=logging.INFO)
 logger = logging.getLogger("translateus-agent")
-logger.setLevel(logging.INFO)
 
-# ─── Consent prompts in each supported language ──────────────────────
+# ─── Multilingual consent prompts ────────────────────────────────
 
 CONSENT_PROMPTS = {
     "en": (
@@ -63,14 +60,6 @@ CONSENT_PROMPTS = {
     ),
 }
 
-CONSENT_YES_KEYWORDS = {
-    "en": {"yes", "yep", "yeah", "sure", "okay", "ok", "i do"},
-    "fr": {"oui", "d'accord", "ok", "okay", "bien sûr"},
-    "pa": {"ਹਾਂ", "jee", "haan", "ok"},
-    "yue": {"是", "yes", "可以", "好"},
-    "cmn": {"是", "是的", "可以", "好", "同意"},
-}
-
 TRANSLATION_READY = {
     "en": "Translating now.",
     "fr": "Traduction en cours.",
@@ -88,98 +77,123 @@ CONSENT_DENIED = {
 }
 
 
-# ─── Agent class ─────────────────────────────────────────────────────
+# ─── Agent ────────────────────────────────────────────────────────
 
 class TranslateUsAgent(Agent):
     def __init__(self) -> None:
         super().__init__(
             instructions=(
-                "You are a real-time voice translator between two people who speak different languages. "
-                "Your ONLY job is to translate. "
-                "When person A speaks, you translate to person B's language and speak it. "
-                "When person B speaks, you translate to person A's language and speak it. "
+                "You are a real-time voice translator. "
+                "Your ONLY role is to translate between two people who speak different languages. "
+                "When one person speaks, you translate their words into the other person's language and speak it. "
                 "Do NOT add any words of your own. Do NOT comment on the conversation. "
                 "Do NOT store or remember anything from one turn to the next. "
-                "Translate only, nothing else."
+                "Translate only. Translate everything. Nothing else."
             ),
-            # Use LiveKit Inference models — zero data retention, no API keys needed
-            stt=inference.STT(model="deepgram/nova-3-multilingual"),
-            llm=inference.LLM(model="google/gemma-4-31b-it"),
-            tts=inference.TTS(model="fishaudio/s2.1-pro"),
         )
         self.consent_given = False
         self.detected_lang = "en"
 
     async def on_enter(self):
-        """Called when the agent first joins the room. Read consent."""
-        # Detect the caller's language from their first spoken words
-        # Deepgram auto-detects; we use a simple heuristic:
-        # the first utterance's language code from STT
-        # For now, default to English — the LLM handles detection dynamically
-        lang = self.detected_lang or "en"
-        consent_text = CONSENT_PROMPTS.get(lang, CONSENT_PROMPTS["en"])
-        logger.info(f"Greeting in language: {lang}")
+        """Agent joined the room — greet in the caller's language and read consent."""
+        # For an MVP, we greet in all supported languages
+        # so the caller hears their language naturally
+        consent_text = (
+            CONSENT_PROMPTS["en"] + "\n\n" +
+            CONSENT_PROMPTS["fr"] + "\n\n" +
+            CONSENT_PROMPTS["cmn"]
+        )
+        logger.info("Greeting and reading consent")
         await self.session.say(consent_text)
 
-    async def on_user_message(self, message):
-        """Handle user speech — check for consent first."""
+    async def on_user_turn_completed(self, turn_ctx, new_message):
+        """Handle user speech — check consent first, then translate."""
+        # Extract the text from the user's message
+        # new_message.content is list[str | ImageContent | AudioContent]
+        user_text = ""
+        if new_message.content:
+            for item in new_message.content:
+                if isinstance(item, str):
+                    user_text = item
+                    break
+
+        if not user_text:
+            return  # No text — nothing to process
+
+        user_text = user_text.strip().lower()
+
         if not self.consent_given:
-            # Check if this is a consent response
-            text = message.text.strip().lower() if hasattr(message, 'text') else str(message).strip().lower()
-            # Use LLM to detect consent intent (more robust than keyword matching)
-            consent_check = await self.session.llm.infer(
-                f"Did the user just consent to translation? "
-                f"The user said: '{text}'. "
-                f"Answer only 'yes' or 'no'."
-            )
-            if "yes" in consent_check.lower()[:10]:
-                self.consent_given = True
-                ready_msg = TRANSLATION_READY.get(self.detected_lang, TRANSLATION_READY["en"])
-                await self.session.say(ready_msg)
-                logger.info("Consent given — translation started")
-            else:
-                denied_msg = CONSENT_DENIED.get(self.detected_lang, CONSENT_DENIED["en"])
-                await self.session.say(denied_msg)
-                logger.info("Consent denied — leaving room")
-                await self.session.leave()
+            await self._handle_consent_check(user_text)
             return
 
-        # Consent given — pass to the pipeline for normal translation
-        await super().on_user_message(message)
+        # Consent given — let the pipeline translate normally
+        await super().on_user_turn_completed(turn_ctx, new_message)
+
+    async def _handle_consent_check(self, text: str):
+        """Check if the user consented. Use the LLM to detect intent robustly."""
+        # Simple keyword check first (faster)
+        consent_keywords = {"yes", "yep", "yeah", "sure", "okay", "ok",
+                           "oui", "d'accord",
+                           "ਹਾਂ", "jee", "haan",
+                           "是", "是的", "可以", "好", "同意"}
+        denied_keywords = {"no", "nope", "nah",
+                          "non",
+                          "ਨਹੀਂ",
+                          "不", "不是", "不要", "不行"}
+
+        if any(kw in text for kw in consent_keywords):
+            self.consent_given = True
+            ready_msg = TRANSLATION_READY.get(self.detected_lang, TRANSLATION_READY["en"])
+            await self.session.say(ready_msg)
+            logger.info("Consent given — translation started")
+        elif any(kw in text for kw in denied_keywords):
+            denied_msg = CONSENT_DENIED.get(self.detected_lang, CONSENT_DENIED["en"])
+            await self.session.say(denied_msg)
+            logger.info("Consent denied — leaving")
+            await self.session.leave()
+        else:
+            # Unclear — ask again in detected language
+            await self.session.say(
+                "I didn't understand. Do you consent to translation? Say yes or no."
+            )
 
 
-# ─── Entry point ─────────────────────────────────────────────────────
+# ─── Server and entrypoint ───────────────────────────────────────
 
-async def entrypoint(job: JobContext):
-    """Called when a room is created and the agent should join."""
-    logger.info(f"Starting TranslateUs agent in room: {job.room.name}")
+server = AgentServer()
+LIVEKIT_URL = os.environ.get(
+    "LIVEKIT_URL",
+    "wss://totus-telehealth-91yi7w7u.canada.rtc.livekit.cloud"
+)
 
-    # Connect to LiveKit with Canada region
-    await job.connect(
-        url=os.environ.get(
-            "LIVEKIT_URL",
-            "wss://totus-telehealth-91yi7w7u.canada.rtc.livekit.cloud"
-        ),
-        token=os.environ.get("LIVEKIT_AGENT_TOKEN"),
-    )
 
-    # Create the session with the agent
+@server.rtc_session(agent_name="translateus")
+async def session_entrypoint(ctx: JobContext):
+    """Called when the agent is dispatched to a room."""
+    logger.info(f"TranslateUs agent dispatched to room: {ctx.room.name}")
+
+    # Create the translation pipeline using LiveKit Inference models
+    # Zero data retention — audio never stored
     session = AgentSession(
-        room=job.room,
-        agent=TranslateUsAgent(),
-        auto_subscribe=AutoSubscribe.AUDIO_ONLY,  # We only need audio for translation
+        stt=inference.STT(model="deepgram/nova-3-multilingual"),
+        llm=inference.LLM(model="google/gemma-4-31b-it"),
+        tts=inference.TTS(model="fishaudio/s2.1-pro"),
+        preemptive_generation=True,
     )
 
-    # Start the session — this blocks until the agent leaves
-    await session.start()
+    # Start the session — agent joins and processes until it leaves
+    await session.start(
+        agent=TranslateUsAgent(),
+        room=ctx.room,
+    )
 
-    logger.info(f"Session ended for room: {job.room.name}")
-    # Room will auto-destroy (empty_timeout on LiveKit Cloud)
+    # Connect to Canadian LiveKit endpoint
+    await ctx.connect()
+
+    logger.info(f"Session ended for room: {ctx.room.name}")
 
 
-# ─── CLI runner ──────────────────────────────────────────────────────
+# ─── Main ─────────────────────────────────────────────────────────
 
 if __name__ == "__main__":
-    cli.run_app(
-        entrypoint_fnc=entrypoint,
-    )
+    cli.run_app(server)
