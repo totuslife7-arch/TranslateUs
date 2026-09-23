@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TranslateUs — Session Connected</title>
+  <style>
+    :root {
+      --green: #76BE41;
+      --bg: #0f0f0f;
+      --card: #1a1a1a;
+      --text: #f5f5f5;
+      --muted: #999;
+      --border: #333;
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .container { width: 100%; max-width: 440px; text-align: center; }
+    .status {
+      display: inline-block;
+      padding: 6px 16px;
+      border-radius: 20px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      margin-bottom: 20px;
+    }
+    .status.connected {
+      background: rgba(118, 190, 65, 0.15);
+      color: var(--green);
+    }
+    .status.waiting {
+      background: rgba(255, 204, 0, 0.12);
+      color: #ffcc00;
+    }
+    h1 { font-size: 1.3rem; margin-bottom: 8px; }
+    .lang-badge {
+      color: var(--muted);
+      font-size: 0.9rem;
+      margin-bottom: 24px;
+    }
+    .agent-status {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 24px;
+      margin-bottom: 16px;
+    }
+    .agent-status .icon { font-size: 2.5rem; margin-bottom: 12px; }
+    .timer { color: var(--muted); font-size: 0.8rem; margin-top: 12px; }
+    .end-btn {
+      width: 100%;
+      padding: 16px;
+      background: rgba(255, 59, 48, 0.1);
+      color: #ff3b30;
+      border: 1px solid rgba(255, 59, 48, 0.3);
+      border-radius: 12px;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+    .end-btn:hover { background: rgba(255, 59, 48, 0.2); }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="status connected" id="status-badge">● Connected</div>
+    <h1>Translation in progress</h1>
+    <p class="lang-badge" id="lang-display">English ↔ French</p>
+
+    <div class="agent-status" id="agent-status">
+      <div class="icon">🎙️</div>
+      <p><strong>Translator is ready</strong></p>
+      <p style="font-size:0.85rem;color:var(--muted);margin-top:8px;">
+        The agent will greet you shortly. Say "yes" when asked for consent.
+      </p>
+      <p class="timer" id="timer">0:00</p>
+    </div>
+
+    <button class="end-btn" id="end-btn">End session</button>
+  </div>
+
+  <script>
+    // Get session params from URL or sessionStorage
+    const params = new URLSearchParams(window.location.search);
+    const roomName = params.get('room');
+    const sessionData = JSON.parse(sessionStorage.getItem('translateus_session') || '{}');
+
+    if (sessionData.from && sessionData.to) {
+      const langNames = { en: 'English', fr: 'French', pa: 'Punjabi', yue: 'Cantonese', cmn: 'Mandarin' };
+      document.getElementById('lang-display').textContent =
+        `${langNames[sessionData.from] || sessionData.from} ↔ ${langNames[sessionData.to] || sessionData.to}`;
+    }
+
+    // Timer
+    let seconds = 0;
+    const timerEl = document.getElementById('timer');
+    const timer = setInterval(() => {
+      seconds++;
+      const m = String(Math.floor(seconds / 60)).padStart(2, '0');
+      const s = String(seconds % 60).padStart(2, '0');
+      timerEl.textContent = `${m}:${s}`;
+    }, 1000);
+
+    // End session
+    document.getElementById('end-btn').addEventListener('click', () => {
+      clearInterval(timer);
+      const sessionId = sessionData.id || roomName || 'unknown';
+      window.location.href = `/proof.html?session=${encodeURIComponent(sessionId)}`;
+    });
+
+    // Clean up on unload
+    window.addEventListener('beforeunload', () => {
+      sessionStorage.removeItem('translateus_session');
+    });
+  </script>
+</body>
+</html>

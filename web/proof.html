@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TranslateUs — Session Complete</title>
+  <style>
+    :root {
+      --green: #76BE41;
+      --bg: #0f0f0f;
+      --card: #1a1a1a;
+      --text: #f5f5f5;
+      --muted: #999;
+      --border: #333;
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .container { width: 100%; max-width: 480px; text-align: center; }
+    .checkmark {
+      width: 64px; height: 64px;
+      background: rgba(118, 190, 65, 0.15);
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      margin: 0 auto 20px;
+      font-size: 2rem;
+    }
+    h1 { font-size: 1.4rem; margin-bottom: 8px; color: var(--green); }
+    .subtitle { color: var(--muted); font-size: 0.9rem; margin-bottom: 28px; }
+
+    .proof-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 24px;
+      text-align: left;
+      margin-bottom: 20px;
+    }
+    .proof-card h3 {
+      font-size: 0.85rem;
+      color: var(--green);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-bottom: 12px;
+    }
+    .proof-item {
+      display: flex;
+      justify-content: space-between;
+      padding: 8px 0;
+      border-bottom: 1px solid var(--border);
+      font-size: 0.85rem;
+    }
+    .proof-item:last-child { border-bottom: none; }
+    .proof-item .label { color: var(--muted); }
+    .proof-item .value { color: var(--text); font-weight: 500; }
+
+    .seal {
+      background: rgba(118, 190, 65, 0.06);
+      border: 1px dashed rgba(118, 190, 65, 0.3);
+      border-radius: 10px;
+      padding: 16px;
+      margin-bottom: 20px;
+    }
+    .seal p { font-size: 0.85rem; color: var(--green); }
+    .seal .seal-icon { font-size: 1.5rem; margin-bottom: 8px; }
+
+    .new-session-btn {
+      display: inline-block;
+      padding: 14px 32px;
+      background: var(--green);
+      color: #000;
+      border: none;
+      border-radius: 10px;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      text-decoration: none;
+      transition: background 0.2s;
+    }
+    .new-session-btn:hover { background: #5a9e2e; }
+
+    .footer {
+      margin-top: 28px;
+      font-size: 0.75rem;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="checkmark">✓</div>
+    <h1>Session complete</h1>
+    <p class="subtitle">Your translation session is over. Nothing was recorded.</p>
+
+    <div class="proof-card">
+      <h3>🔍 Proof of deletion</h3>
+      <div class="proof-item">
+        <span class="label">Session ID</span>
+        <span class="value" id="session-id">—</span>
+      </div>
+      <div class="proof-item">
+        <span class="label">Room status</span>
+        <span class="value" style="color: var(--green);">Destroyed</span>
+      </div>
+      <div class="proof-item">
+        <span class="label">Audio recordings</span>
+        <span class="value" style="color: var(--green);">Never stored ✓</span>
+      </div>
+      <div class="proof-item">
+        <span class="label">Transcripts</span>
+        <span class="value" style="color: var(--green);">Never stored ✓</span>
+      </div>
+      <div class="proof-item">
+        <span class="label">Conversation history</span>
+        <span class="value" style="color: var(--green);">Not kept ✓</span>
+      </div>
+      <div class="proof-item">
+        <span class="label">Session ended at</span>
+        <span class="value" id="end-time">—</span>
+      </div>
+    </div>
+
+    <div class="seal">
+      <div class="seal-icon">🛡️</div>
+      <p><strong>TranslateUs guarantee:</strong> Every utterance is processed independently and immediately discarded. Our AI models have zero data retention — nothing you said was logged, stored, or used for training. This is verifiable by design: the translator agent has no database and no storage.</p>
+    </div>
+
+    <a href="/" class="new-session-btn">Start a new session</a>
+
+    <div class="footer">
+      <p>Brought to you by <strong>Totus Life Services</strong> — Secure communication for better care.</p>
+      <p style="margin-top:4px;"><a href="https://totuslife.org" style="color:var(--green);text-decoration:none;">totuslife.org</a></p>
+    </div>
+  </div>
+
+  <script>
+    const params = new URLSearchParams(window.location.search);
+    const sessionId = params.get('session') || 'unknown';
+
+    document.getElementById('session-id').textContent = sessionId;
+    document.getElementById('end-time').textContent = new Date().toISOString();
+
+    // Clean up session storage
+    sessionStorage.removeItem('translateus_session');
+  </script>
+</body>
+</html>

@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TranslateUs — Real-time Voice Translation</title>
+  <meta name="description" content="TranslateUs by Totus Life Services. Real-time voice translation. Nothing is stored." />
+  <style>
+    :root {
+      --green: #76BE41;
+      --green-dark: #5a9e2e;
+      --bg: #0f0f0f;
+      --card: #1a1a1a;
+      --text: #f5f5f5;
+      --muted: #999;
+      --border: #333;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 440px;
+      text-align: center;
+    }
+
+    .logo {
+      font-size: 2rem;
+      font-weight: 800;
+      color: var(--green);
+      letter-spacing: -0.02em;
+      margin-bottom: 4px;
+    }
+
+    .logo span {
+      font-weight: 300;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    .tagline {
+      color: var(--muted);
+      font-size: 0.9rem;
+      margin-bottom: 32px;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 28px 24px;
+      margin-bottom: 16px;
+    }
+
+    .card h2 {
+      font-size: 1.1rem;
+      margin-bottom: 20px;
+      color: var(--text);
+    }
+
+    .lang-group {
+      margin-bottom: 16px;
+      text-align: left;
+    }
+
+    .lang-group label {
+      display: block;
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-bottom: 6px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .lang-group select {
+      width: 100%;
+      padding: 12px 14px;
+      background: var(--bg);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      font-size: 1rem;
+      appearance: none;
+      cursor: pointer;
+      transition: border-color 0.2s;
+    }
+
+    .lang-group select:focus {
+      outline: none;
+      border-color: var(--green);
+    }
+
+    .swap-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 40px;
+      height: 40px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 50%;
+      color: var(--text);
+      font-size: 1.2rem;
+      cursor: pointer;
+      margin: 8px 0;
+      transition: background 0.2s;
+    }
+
+    .swap-btn:hover {
+      background: var(--border);
+    }
+
+    .duration-option {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+
+    .duration-btn {
+      flex: 1;
+      padding: 12px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      color: var(--text);
+      cursor: pointer;
+      text-align: center;
+      transition: all 0.2s;
+      font-size: 0.85rem;
+    }
+
+    .duration-btn .price {
+      display: block;
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--green);
+      margin-top: 4px;
+    }
+
+    .duration-btn.selected {
+      border-color: var(--green);
+      background: rgba(118, 190, 65, 0.08);
+    }
+
+    .duration-btn:hover {
+      border-color: var(--green-dark);
+    }
+
+    .start-btn {
+      width: 100%;
+      padding: 16px;
+      background: var(--green);
+      color: #000;
+      border: none;
+      border-radius: 12px;
+      font-size: 1.1rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.2s, transform 0.1s;
+    }
+
+    .start-btn:hover {
+      background: var(--green-dark);
+      transform: translateY(-1px);
+    }
+
+    .start-btn:active {
+      transform: translateY(0);
+    }
+
+    .start-btn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    .pill {
+      display: inline-block;
+      padding: 4px 12px;
+      background: rgba(118, 190, 65, 0.12);
+      color: var(--green);
+      border-radius: 20px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      margin-bottom: 16px;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+
+    .features {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 8px;
+      margin: 20px 0;
+    }
+
+    .feature {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 8px;
+      font-size: 0.75rem;
+      color: var(--muted);
+    }
+
+    .feature .icon {
+      font-size: 1.2rem;
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    .footer {
+      margin-top: 32px;
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    .footer a {
+      color: var(--green);
+      text-decoration: none;
+    }
+
+    .privacy-badge {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      background: rgba(118, 190, 65, 0.06);
+      border: 1px solid rgba(118, 190, 65, 0.2);
+      border-radius: 8px;
+      padding: 8px 12px;
+      font-size: 0.75rem;
+      color: var(--green);
+      margin-top: 12px;
+    }
+
+    .error-msg {
+      background: rgba(255, 59, 48, 0.1);
+      border: 1px solid rgba(255, 59, 48, 0.3);
+      border-radius: 10px;
+      padding: 12px;
+      color: #ff3b30;
+      font-size: 0.85rem;
+      margin-top: 12px;
+      display: none;
+    }
+
+    .error-msg.visible {
+      display: block;
+    }
+
+    .spinner {
+      display: inline-block;
+      width: 16px;
+      height: 16px;
+      border: 2px solid rgba(0,0,0,0.2);
+      border-top-color: #000;
+      border-radius: 50%;
+      animation: spin 0.6s linear infinite;
+      vertical-align: middle;
+      margin-right: 6px;
+    }
+
+    @keyframes spin { to { transform: rotate(360deg); } }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="logo">TranslateUs <span>by Totus Life Services</span></div>
+    <p class="tagline">Real-time voice translation. Nothing is stored.</p>
+
+    <div class="pill">🔒 Zero data retention · No account needed</div>
+
+    <div class="card">
+      <h2>Start a translation session</h2>
+
+      <div class="lang-group">
+        <label for="lang-from">I speak</label>
+        <select id="lang-from">
+          <option value="en">🇬🇧 English</option>
+          <option value="fr">🇫🇷 French</option>
+          <option value="pa">🇮🇳 Punjabi (ਪੰਜਾਬੀ)</option>
+          <option value="yue">🇭🇰 Cantonese (廣東話)</option>
+          <option value="cmn">🇨🇳 Mandarin (普通话)</option>
+        </select>
+      </div>
+
+      <button class="swap-btn" id="swap-btn" title="Swap languages">⇄</button>
+
+      <div class="lang-group">
+        <label for="lang-to">They speak</label>
+        <select id="lang-to">
+          <option value="fr">🇫🇷 French</option>
+          <option value="en">🇬🇧 English</option>
+          <option value="pa">🇮🇳 Punjabi (ਪੰਜਾਬੀ)</option>
+          <option value="yue">🇭🇰 Cantonese (廣東話)</option>
+          <option value="cmn">🇨🇳 Mandarin (普通话)</option>
+        </select>
+      </div>
+
+      <div class="duration-option">
+        <button class="duration-btn selected" data-price="3.99" data-duration="15">
+          15 min
+          <span class="price">$3.99</span>
+        </button>
+        <button class="duration-btn" data-price="6.99" data-duration="30">
+          30 min
+          <span class="price">$6.99</span>
+        </button>
+      </div>
+
+      <div class="error-msg" id="error-msg"></div>
+
+      <button class="start-btn" id="start-btn">
+        Start translation session
+      </button>
+    </div>
+
+    <div class="features">
+      <div class="feature">
+        <span class="icon">🔐</span>
+        End-to-end encrypted
+      </div>
+      <div class="feature">
+        <span class="icon">🗑️</span>
+        Nothing stored
+      </div>
+      <div class="feature">
+        <span class="icon">🇨🇦</span>
+        Canadian servers
+      </div>
+    </div>
+
+    <div class="privacy-badge">
+      ⚕️ Consent-first · Zero data retention · Brought to you by Totus Life Services
+    </div>
+
+    <div class="footer">
+      <p><a href="https://totuslife.org">Totus Life Services</a> — Secure communication for better care.</p>
+    </div>
+  </div>
+
+  <script>
+    const fromSelect = document.getElementById('lang-from');
+    const toSelect = document.getElementById('lang-to');
+    const swapBtn = document.getElementById('swap-btn');
+    const durationBtns = document.querySelectorAll('.duration-btn');
+    const startBtn = document.getElementById('start-btn');
+    const errorMsg = document.getElementById('error-msg');
+
+    // Swap languages
+    swapBtn.addEventListener('click', () => {
+      const tmp = fromSelect.value;
+      fromSelect.value = toSelect.value;
+      toSelect.value = tmp;
+    });
+
+    // Duration selection
+    durationBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        durationBtns.forEach(b => b.classList.remove('selected'));
+        btn.classList.add('selected');
+      });
+    });
+
+    // Prevent selecting same language
+    [fromSelect, toSelect].forEach(select => {
+      select.addEventListener('change', () => {
+        if (fromSelect.value === toSelect.value) {
+          errorMsg.textContent = 'Please select two different languages.';
+          errorMsg.classList.add('visible');
+        } else {
+          errorMsg.classList.remove('visible');
+        }
+      });
+    });
+
+    // Start session
+    startBtn.addEventListener('click', async () => {
+      if (fromSelect.value === toSelect.value) {
+        errorMsg.textContent = 'Please select two different languages.';
+        errorMsg.classList.add('visible');
+        return;
+      }
+
+      const selectedDuration = document.querySelector('.duration-btn.selected');
+      const price = selectedDuration.dataset.price;
+      const duration = selectedDuration.dataset.duration;
+      const fromLang = fromSelect.value;
+      const toLang = toSelect.value;
+
+      startBtn.disabled = true;
+      startBtn.innerHTML = '<span class="spinner"></span> Opening payment...';
+
+      // Generate a unique session ID
+      const sessionId = 'tu-' + Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 6);
+
+      // Build Stripe Payment Link URL with redirect
+      // Payment Link IDs (create these in Stripe Dashboard):
+      // 15 min = price_XXXX15
+      // 30 min = price_XXXX30
+      // For MVP, we'll use a direct link approach
+      const priceId = duration === '15' ? 'price_15min' : 'price_30min';
+
+      // Redirect to Stripe Payment Link
+      // NOTE: Replace these with real Stripe Payment Link URLs after creating them
+      const stripeLinks = {
+        '15': 'https://buy.stripe.com/15min_dummy',  // Replace with real link
+        '30': 'https://buy.stripe.com/30min_dummy',  // Replace with real link
+      };
+
+      // Store session details for after payment redirect
+      sessionStorage.setItem('translateus_session', JSON.stringify({
+        id: sessionId,
+        from: fromLang,
+        to: toLang,
+        duration: duration,
+        timestamp: new Date().toISOString(),
+      }));
+
+      // Redirect to Stripe Payment Link
+      window.location.href = stripeLinks[duration] + '?prefilled_email=&client_reference_id=' + sessionId;
+    });
+  </script>
+</body>
+</html>

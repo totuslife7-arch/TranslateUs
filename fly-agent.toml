@@ -1,0 +1,22 @@
+# TranslateUs Agent — Fly.io config
+# Deployed on Fly region yyz (Toronto)
+app = "totus-translateus-agent"
+primary_region = "yyz"
+
+[build]
+  dockerfile = "agent/Dockerfile"
+
+[env]
+  LIVEKIT_URL = "wss://totus-telehealth-91yi7w7u.canada.rtc.livekit.cloud"
+
+[[services]]
+  internal_port = 8080
+  protocol = "tcp"
+
+  [services.concurrency]
+    type = "requests"
+    hard_limit = 50
+
+  [[services.ports]]
+    port = 8080
+    handlers = ["tcp"]

@@ -1,0 +1,19 @@
+# TranslateUs Web — Fly.io config
+# Static site served from Fly region yyz (Toronto)
+app = "totus-translateus-web"
+primary_region = "yyz"
+
+[http_service]
+  internal_port = 80
+  force_https = true
+
+  [[http_service.ports]]
+    port = 80
+    handlers = ["http"]
+  [[http_service.ports]]
+    port = 443
+    handlers = ["tls", "http"]
+
+[[statics]]
+  guest_path = "/app"
+  url_prefix = "/"
