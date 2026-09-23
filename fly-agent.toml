@@ -1,22 +1,31 @@
-# TranslateUs Agent — Fly.io config
-# Deployed on Fly region yyz (Toronto)
-app = "totus-translateus-agent"
-primary_region = "yyz"
+# fly.toml app configuration file generated for totus-translateus-agent on 2026-09-23T04:45:15-07:00
+#
+# See https://fly.io/docs/reference/configuration/ for information about how to use this file.
+#
+
+app = 'totus-translateus-agent'
+primary_region = 'yyz'
 
 [build]
-  dockerfile = "agent/Dockerfile"
+  dockerfile = 'agent/Dockerfile'
 
 [env]
-  LIVEKIT_URL = "wss://totus-telehealth-91yi7w7u.canada.rtc.livekit.cloud"
+  LIVEKIT_URL = 'wss://totus-telehealth-91yi7w7u.canada.rtc.livekit.cloud'
 
 [[services]]
+  protocol = 'tcp'
   internal_port = 8080
-  protocol = "tcp"
-
-  [services.concurrency]
-    type = "requests"
-    hard_limit = 50
 
   [[services.ports]]
     port = 8080
-    handlers = ["tcp"]
+    handlers = ['tcp']
+
+  [services.concurrency]
+    type = 'requests'
+    hard_limit = 50
+
+[[vm]]
+  memory = '1gb'
+  cpu_kind = 'shared'
+  cpus = 1
+  memory_mb = 1024
