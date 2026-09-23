@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TranslateUs — Payment Confirmed</title>
+  <style>
+    :root {
+      --green: #76BE41; --bg: #0f0f0f; --card: #1a1a1a;
+      --text: #f5f5f5; --muted: #999; --border: #333;
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: var(--bg); color: var(--text); min-height: 100vh;
+      display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 20px;
+    }
+    .container { width: 100%; max-width: 440px; text-align: center; }
+    .check {
+      width: 64px; height: 64px; background: rgba(118, 190, 65, 0.15);
+      border-radius: 50%; display: flex; align-items: center; justify-content: center;
+      margin: 0 auto 20px; font-size: 2rem;
+    }
+    h1 { font-size: 1.4rem; margin-bottom: 8px; color: var(--green); }
+    .subtitle { color: var(--muted); font-size: 0.9rem; margin-bottom: 28px; }
+
+    .card {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 12px; padding: 24px; margin-bottom: 20px; text-align: center;
+    }
+    .card .highlight { font-size: 1.2rem; color: var(--green); font-weight: 700; margin-bottom: 8px; }
+
+    .return-btn {
+      display: inline-block; padding: 14px 32px; background: var(--green);
+      color: #000; border: none; border-radius: 10px; font-size: 1rem;
+      font-weight: 700; cursor: pointer; text-decoration: none;
+      transition: background 0.2s;
+    }
+    .return-btn:hover { background: #5a9e2e; }
+
+    .spinner {
+      display: inline-block; width: 24px; height: 24px;
+      border: 3px solid rgba(118, 190, 65, 0.2); border-top-color: var(--green);
+      border-radius: 50%; animation: spin 0.6s linear infinite; margin-bottom: 16px;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="check" id="status-icon">✓</div>
+    <h1 id="title">Payment confirmed</h1>
+    <p class="subtitle" id="subtitle">Your session will continue without interruption.</p>
+
+    <div class="card">
+      <div id="loading"><div class="spinner"></div><p>Confirming payment...</p></div>
+      <div id="confirmed" style="display:none;">
+        <div class="highlight" id="extended-msg">+5 min added to your session</div>
+        <p style="font-size:0.85rem;color:var(--muted);">Return to your session to continue translating.</p>
+      </div>
+    </div>
+
+    <a class="return-btn" id="return-btn" href="/session.html">Return to session</a>
+
+    <p style="margin-top:16px;font-size:0.8rem;color:var(--muted);">
+      This tab can be closed after returning to your session.
+    </p>
+  </div>
+
+  <script>
+    const params = new URLSearchParams(window.location.search);
+    const room = params.get('room');
+    const minutes = parseInt(params.get('minutes') || '5');
+    const mode = params.get('mode') || 'new';
+
+    const loading = document.getElementById('loading');
+    const confirmed = document.getElementById('confirmed');
+    const extendedMsg = document.getElementById('extended-msg');
+    const returnBtn = document.getElementById('return-btn');
+    const title = document.getElementById('title');
+    const subtitle = document.getElementById('subtitle');
+
+    if (room && mode === 'extend') {
+      // Store the extension confirmation in localStorage for session.html to pick up
+      const extendKey = 'extend_tu_' + room;
+      localStorage.setItem(extendKey, JSON.stringify({
+        minutes: minutes,
+        room: room,
+        timestamp: Date.now(),
+        confirmed: true,
+      }));
+
+      // Show confirmation
+      loading.style.display = 'none';
+      confirmed.style.display = 'block';
+      extendedMsg.textContent = `+${minutes} min added to your session`;
+      title.textContent = '✅ Session extended!';
+      subtitle.textContent = 'Return to your session — translation continues uninterrupted.';
+      returnBtn.href = '/session.html?room=' + encodeURIComponent(room);
+    } else if (room) {
+      // New session — redirect to session page
+      loading.style.display = 'none';
+      confirmed.style.display = 'block';
+      title.textContent = '✅ Payment received!';
+      subtitle.textContent = 'Your translation room is ready.';
+      extendedMsg.textContent = 'Starting your session now...';
+      returnBtn.href = '/session.html?room=' + encodeURIComponent(room);
+
+      // Auto-redirect after 3 seconds
+      setTimeout(() => {
+        window.location.href = '/session.html?room=' + encodeURIComponent(room);
+      }, 3000);
+    } else {
+      // No room info — generic confirmation
+      loading.style.display = 'none';
+      confirmed.style.display = 'block';
+      title.textContent = '✅ Payment received!';
+      extendedMsg.textContent = 'Thank you for using TranslateUs.';
+    }
+  </script>
+</body>
+</html>

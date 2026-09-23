@@ -3,126 +3,357 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>TranslateUs — Session Connected</title>
+  <title>TranslateUs — Session</title>
   <style>
     :root {
-      --green: #76BE41;
-      --bg: #0f0f0f;
-      --card: #1a1a1a;
-      --text: #f5f5f5;
-      --muted: #999;
-      --border: #333;
+      --green: #76BE41; --green-dark: #5a9e2e;
+      --bg: #0f0f0f; --card: #1a1a1a; --text: #f5f5f5; --muted: #999; --border: #333;
+      --red: #ff3b30; --yellow: #ffcc00;
     }
     * { margin: 0; padding: 0; box-sizing: border-box; }
     body {
       font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      min-height: 100vh;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      padding: 20px;
+      background: var(--bg); color: var(--text); min-height: 100vh;
+      display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 20px;
     }
     .container { width: 100%; max-width: 440px; text-align: center; }
-    .status {
-      display: inline-block;
-      padding: 6px 16px;
-      border-radius: 20px;
-      font-size: 0.8rem;
-      font-weight: 600;
-      margin-bottom: 20px;
+
+    .status-badge {
+      display: inline-block; padding: 6px 16px; border-radius: 20px;
+      font-size: 0.8rem; font-weight: 600; margin-bottom: 20px;
     }
-    .status.connected {
-      background: rgba(118, 190, 65, 0.15);
-      color: var(--green);
-    }
-    .status.waiting {
-      background: rgba(255, 204, 0, 0.12);
-      color: #ffcc00;
-    }
+    .status-badge.connected { background: rgba(118, 190, 65, 0.15); color: var(--green); }
+    .status-badge.warning { background: rgba(255, 204, 0, 0.12); color: var(--yellow); }
+    .status-badge.critical { background: rgba(255, 59, 48, 0.12); color: var(--red); }
+
     h1 { font-size: 1.3rem; margin-bottom: 8px; }
-    .lang-badge {
-      color: var(--muted);
-      font-size: 0.9rem;
-      margin-bottom: 24px;
+    .lang-badge { color: var(--muted); font-size: 0.9rem; margin-bottom: 24px; }
+
+    .timer-display {
+      font-size: 3rem; font-weight: 800; color: var(--green);
+      letter-spacing: 0.02em; margin: 16px 0; font-variant-numeric: tabular-nums;
     }
+    .timer-display.warning { color: var(--yellow); }
+    .timer-display.critical { color: var(--red); animation: pulse 1s infinite; }
+    @keyframes pulse { 50% { opacity: 0.5; } }
+
+    .timer-label { font-size: 0.8rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.05em; }
+
     .agent-status {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 24px;
-      margin-bottom: 16px;
+      background: var(--card); border: 1px solid var(--border); border-radius: 12px;
+      padding: 20px; margin-bottom: 16px;
     }
-    .agent-status .icon { font-size: 2.5rem; margin-bottom: 12px; }
-    .timer { color: var(--muted); font-size: 0.8rem; margin-top: 12px; }
+    .agent-status .icon { font-size: 2rem; margin-bottom: 8px; }
+
     .end-btn {
-      width: 100%;
-      padding: 16px;
-      background: rgba(255, 59, 48, 0.1);
-      color: #ff3b30;
-      border: 1px solid rgba(255, 59, 48, 0.3);
-      border-radius: 12px;
-      font-size: 1rem;
-      font-weight: 600;
-      cursor: pointer;
-      transition: background 0.2s;
+      width: 100%; padding: 16px; background: rgba(255, 59, 48, 0.1);
+      color: var(--red); border: 1px solid rgba(255, 59, 48, 0.3);
+      border-radius: 12px; font-size: 1rem; font-weight: 600; cursor: pointer; transition: background 0.2s;
     }
     .end-btn:hover { background: rgba(255, 59, 48, 0.2); }
+
+    /* ─── Extension Modal ─── */
+    .modal-overlay {
+      display: none; position: fixed; top: 0; left: 0; right: 0; bottom: 0;
+      background: rgba(0,0,0,0.7); backdrop-filter: blur(4px); z-index: 100;
+      align-items: flex-end; justify-content: center;
+    }
+    .modal-overlay.visible { display: flex; }
+
+    .modal {
+      background: var(--card); border: 1px solid var(--border); border-radius: 20px 20px 0 0;
+      padding: 28px 24px; width: 100%; max-width: 440px; animation: slideUp 0.3s ease;
+    }
+    @keyframes slideUp { from { transform: translateY(100%); } to { transform: translateY(0); } }
+
+    .modal h2 { font-size: 1.2rem; margin-bottom: 4px; }
+    .modal .sub { color: var(--muted); font-size: 0.85rem; margin-bottom: 16px; }
+
+    .extend-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 16px; }
+    .extend-btn {
+      padding: 14px; background: var(--bg); border: 1px solid var(--border); border-radius: 12px;
+      color: var(--text); cursor: pointer; text-align: center; transition: all 0.2s; font-size: 0.9rem;
+    }
+    .extend-btn .ext-price { display: block; font-size: 1.1rem; font-weight: 700; color: var(--green); margin-top: 4px; }
+    .extend-btn:hover { border-color: var(--green); background: rgba(118, 190, 65, 0.08); }
+    .extend-btn.loading { opacity: 0.6; pointer-events: none; }
+
+    .payment-pending { display: none; text-align: center; padding: 16px; }
+    .payment-pending.visible { display: block; }
+    .payment-pending .spinner {
+      display: inline-block; width: 32px; height: 32px;
+      border: 3px solid rgba(118, 190, 65, 0.2); border-top-color: var(--green);
+      border-radius: 50%; animation: spin 0.6s linear infinite; margin-bottom: 12px;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    .dismiss { background: none; border: none; color: var(--muted); cursor: pointer; font-size: 0.85rem; padding: 10px; }
   </style>
 </head>
 <body>
   <div class="container">
-    <div class="status connected" id="status-badge">● Connected</div>
+    <div class="status-badge connected" id="status-badge">● Connected</div>
     <h1>Translation in progress</h1>
     <p class="lang-badge" id="lang-display">English ↔ French</p>
 
-    <div class="agent-status" id="agent-status">
+    <div class="timer-label">Time remaining</div>
+    <div class="timer-display" id="timer-display">15:00</div>
+
+    <div class="agent-status">
       <div class="icon">🎙️</div>
       <p><strong>Translator is ready</strong></p>
       <p style="font-size:0.85rem;color:var(--muted);margin-top:8px;">
         The agent will greet you shortly. Say "yes" when asked for consent.
       </p>
-      <p class="timer" id="timer">0:00</p>
     </div>
 
     <button class="end-btn" id="end-btn">End session</button>
   </div>
 
+  <!-- ─── Extension Modal ─── -->
+  <div class="modal-overlay" id="extend-modal">
+    <div class="modal">
+      <h2>⏰ Session ending soon</h2>
+      <p class="sub">Add time to continue without interruption</p>
+
+      <div class="extend-grid" id="extend-grid">
+        <button class="extend-btn" data-minutes="5">
+          +5 min<span class="ext-price">$1.99</span>
+        </button>
+        <button class="extend-btn" data-minutes="10">
+          +10 min<span class="ext-price">$2.99</span>
+        </button>
+        <button class="extend-btn" data-minutes="15">
+          +15 min<span class="ext-price">$3.99</span>
+        </button>
+        <button class="extend-btn" data-minutes="30">
+          +30 min<span class="ext-price">$6.99</span>
+        </button>
+      </div>
+
+      <div class="payment-pending" id="payment-pending">
+        <div class="spinner"></div>
+        <p style="color:var(--muted);font-size:0.9rem;">Waiting for payment...</p>
+        <p style="color:var(--muted);font-size:0.8rem;margin-top:4px;">Complete in the new tab, then return here.</p>
+      </div>
+
+      <button class="dismiss" id="dismiss-extend">I'll end the session</button>
+    </div>
+  </div>
+
   <script>
-    // Get session params from URL or sessionStorage
-    const params = new URLSearchParams(window.location.search);
-    const roomName = params.get('room');
-    const sessionData = JSON.parse(sessionStorage.getItem('translateus_session') || '{}');
+    // ─── Config ───────────────────────────────────────────────────────
+    const EXTEND_PRICING = { 5: 1.99, 10: 2.99, 15: 3.99, 30: 6.99 };
+
+    // ─── Session state ────────────────────────────────────────────────
+    let sessionData = JSON.parse(sessionStorage.getItem('translateus_session') || '{}');
+    const roomName = sessionData.id || 'unknown';
+    const langNames = { en: 'English', fr: 'French', pa: 'Punjabi', yue: 'Cantonese', cmn: 'Mandarin' };
 
     if (sessionData.from && sessionData.to) {
-      const langNames = { en: 'English', fr: 'French', pa: 'Punjabi', yue: 'Cantonese', cmn: 'Mandarin' };
       document.getElementById('lang-display').textContent =
-        `${langNames[sessionData.from] || sessionData.from} ↔ ${langNames[sessionData.to] || sessionData.to}`;
+        `${langNames[sessionData.from]} ↔ ${langNames[sessionData.to]}`;
     }
 
-    // Timer
-    let seconds = 0;
-    const timerEl = document.getElementById('timer');
-    const timer = setInterval(() => {
-      seconds++;
-      const m = String(Math.floor(seconds / 60)).padStart(2, '0');
-      const s = String(seconds % 60).padStart(2, '0');
-      timerEl.textContent = `${m}:${s}`;
+    // ─── Timer — counts DOWN from purchased duration ───────────────────
+    let remaining = (sessionData.duration || 15) * 60;
+    let isEnding = false;
+    let extendPollInterval = null;
+    const timerEl = document.getElementById('timer-display');
+    const statusBadge = document.getElementById('status-badge');
+    const extendModal = document.getElementById('extend-modal');
+
+    function fmt(secs) {
+      return String(Math.floor(secs / 60)).padStart(2, '0') + ':' + String(secs % 60).padStart(2, '0');
+    }
+
+    function updateTimerUI() {
+      timerEl.textContent = fmt(remaining);
+      timerEl.className = 'timer-display';
+      statusBadge.className = 'status-badge connected';
+      statusBadge.textContent = '● Connected';
+
+      if (remaining <= 120 && remaining > 60) {
+        timerEl.classList.add('warning');
+        statusBadge.className = 'status-badge warning';
+        statusBadge.textContent = '⚠️ Ending soon';
+      }
+      if (remaining <= 60 && remaining > 0) {
+        timerEl.classList.add('critical');
+        statusBadge.className = 'status-badge critical';
+        statusBadge.textContent = '⏰ Time almost up';
+      }
+      // Show extension modal at 60 seconds
+      if (remaining <= 60 && remaining > 0 && !isEnding) {
+        showExtendModal();
+      }
+      if (remaining <= 0) {
+        timerEl.textContent = '00:00';
+        timerEl.className = 'timer-display critical';
+        statusBadge.textContent = '✖ Ended';
+        endSession();
+      }
+    }
+
+    // ─── Extension modal ──────────────────────────────────────────────
+    const paymentPending = document.getElementById('payment-pending');
+    const dismissExtend = document.getElementById('dismiss-extend');
+
+    function showExtendModal() {
+      if (!extendModal.classList.contains('visible')) {
+        extendModal.classList.add('visible');
+        paymentPending.classList.remove('visible');
+      }
+    }
+
+    dismissExtend.addEventListener('click', () => {
+      extendModal.classList.remove('visible');
+      isEnding = true;
+    });
+
+    // ─── Quick-buy extension ──────────────────────────────────────────
+    document.querySelectorAll('.extend-btn').forEach(btn => {
+      btn.addEventListener('click', async () => {
+        const extraMins = parseInt(btn.dataset.minutes);
+
+        document.querySelectorAll('.extend-btn').forEach(b => b.classList.add('loading'));
+        paymentPending.classList.add('visible');
+
+        // Save extend intent to localStorage (confirmation.html will read this)
+        const extendKey = 'extend_tu_' + roomName;
+        localStorage.setItem(extendKey, JSON.stringify({
+          minutes: extraMins, room: roomName, timestamp: Date.now(),
+        }));
+
+        // Try webhook server first (creates a proper Checkout Session)
+        let opened = false;
+        try {
+          const resp = await fetch('/api/create-checkout', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              room: roomName,
+              minutes: extraMins,
+              from_lang: sessionData.from || 'en',
+              to_lang: sessionData.to || 'fr',
+              mode: 'extend',
+            }),
+          });
+          if (resp.ok) {
+            const data = await resp.json();
+            if (data.url) {
+              window.open(data.url, '_blank');
+              opened = true;
+            }
+          }
+        } catch (e) {
+          // webhook not deployed yet — fall through
+        }
+
+        if (!opened) {
+          // Fallback: open Stripe Payment Link (create these in Dashboard)
+          // ⚠️ Replace these with real Payment Link URLs for extensions
+          const extendLinks = {
+            5: 'https://buy.stripe.com/5min_extend_dummy',
+            10: 'https://buy.stripe.com/10min_extend_dummy',
+            15: 'https://buy.stripe.com/15min_extend_dummy',
+            30: 'https://buy.stripe.com/30min_extend_dummy',
+          };
+          const link = extendLinks[extraMins];
+          if (link && !link.includes('dummy')) {
+            window.open(link + '?client_reference_id=extend_' + roomName + '_' + extraMins, '_blank');
+            opened = true;
+          }
+        }
+
+        if (!opened) {
+          // Dev fallback — extend locally without payment
+          applyExtension(extraMins);
+          return;
+        }
+
+        // Start polling for confirmation
+        startExtendPoll();
+      });
+    });
+
+    // ─── Poll for extension ───────────────────────────────────────────
+    function startExtendPoll() {
+      if (extendPollInterval) return;
+      extendPollInterval = setInterval(async () => {
+        // Check localStorage (confirmation.html stores it on payment success)
+        const extendKey = 'extend_tu_' + roomName;
+        try {
+          const stored = localStorage.getItem(extendKey);
+          if (stored) {
+            const data = JSON.parse(stored);
+            if (data.confirmed) {
+              localStorage.removeItem(extendKey);
+              applyExtension(data.minutes);
+              clearExtendPoll();
+              return;
+            }
+          }
+        } catch (e) {}
+
+        // Also poll the webhook server
+        try {
+          const resp = await fetch('/api/session-status?room=' + encodeURIComponent(roomName));
+          if (resp.ok) {
+            const data = await resp.json();
+            if (data.extended_minutes && data.extended_minutes > 0) {
+              applyExtension(data.extended_minutes);
+              clearExtendPoll();
+            }
+          }
+        } catch (e) {}
+      }, 3000);
+    }
+
+    function clearExtendPoll() {
+      if (extendPollInterval) {
+        clearInterval(extendPollInterval);
+        extendPollInterval = null;
+      }
+    }
+
+    function applyExtension(extraMinutes) {
+      remaining += extraMinutes * 60;
+      isEnding = false;
+
+      timerEl.style.color = 'var(--green)';
+      updateTimerUI();
+      setTimeout(() => { timerEl.style.color = ''; }, 1500);
+
+      extendModal.classList.remove('visible');
+      paymentPending.classList.remove('visible');
+      document.querySelectorAll('.extend-btn').forEach(b => b.classList.remove('loading'));
+    }
+
+    // ─── End ──────────────────────────────────────────────────────────
+    function endSession() {
+      clearExtendPoll();
+      clearInterval(timerInterval);
+      const id = sessionData.id || roomName;
+      setTimeout(() => {
+        window.location.href = '/proof.html?session=' + encodeURIComponent(id);
+      }, 2000);
+    }
+
+    document.getElementById('end-btn').addEventListener('click', () => {
+      clearExtendPoll();
+      clearInterval(timerInterval);
+      const id = sessionData.id || roomName;
+      window.location.href = '/proof.html?session=' + encodeURIComponent(id);
+    });
+
+    // ─── Start countdown ──────────────────────────────────────────────
+    const timerInterval = setInterval(() => {
+      if (remaining > 0) { remaining--; updateTimerUI(); }
+      else { updateTimerUI(); clearInterval(timerInterval); }
     }, 1000);
 
-    // End session
-    document.getElementById('end-btn').addEventListener('click', () => {
-      clearInterval(timer);
-      const sessionId = sessionData.id || roomName || 'unknown';
-      window.location.href = `/proof.html?session=${encodeURIComponent(sessionId)}`;
-    });
-
-    // Clean up on unload
-    window.addEventListener('beforeunload', () => {
-      sessionStorage.removeItem('translateus_session');
-    });
+    window.addEventListener('beforeunload', () => { clearExtendPoll(); });
   </script>
 </body>
 </html>

@@ -30,31 +30,10 @@
       padding: 20px;
     }
 
-    .container {
-      width: 100%;
-      max-width: 440px;
-      text-align: center;
-    }
-
-    .logo {
-      font-size: 2rem;
-      font-weight: 800;
-      color: var(--green);
-      letter-spacing: -0.02em;
-      margin-bottom: 4px;
-    }
-
-    .logo span {
-      font-weight: 300;
-      color: var(--muted);
-      font-size: 0.9rem;
-    }
-
-    .tagline {
-      color: var(--muted);
-      font-size: 0.9rem;
-      margin-bottom: 32px;
-    }
+    .container { width: 100%; max-width: 520px; text-align: center; }
+    .logo { font-size: 2rem; font-weight: 800; color: var(--green); letter-spacing: -0.02em; margin-bottom: 4px; }
+    .logo span { font-weight: 300; color: var(--muted); font-size: 0.9rem; }
+    .tagline { color: var(--muted); font-size: 0.9rem; margin-bottom: 24px; }
 
     .card {
       background: var(--card);
@@ -63,217 +42,93 @@
       padding: 28px 24px;
       margin-bottom: 16px;
     }
-
-    .card h2 {
-      font-size: 1.1rem;
-      margin-bottom: 20px;
-      color: var(--text);
-    }
-
-    .lang-group {
-      margin-bottom: 16px;
-      text-align: left;
-    }
-
+    .card h2 { font-size: 1.1rem; margin-bottom: 20px; }
+    .lang-group { margin-bottom: 16px; text-align: left; }
     .lang-group label {
-      display: block;
-      font-size: 0.8rem;
-      color: var(--muted);
-      margin-bottom: 6px;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
+      display: block; font-size: 0.8rem; color: var(--muted);
+      margin-bottom: 6px; text-transform: uppercase; letter-spacing: 0.05em;
     }
-
     .lang-group select {
-      width: 100%;
-      padding: 12px 14px;
-      background: var(--bg);
-      color: var(--text);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      font-size: 1rem;
-      appearance: none;
-      cursor: pointer;
-      transition: border-color 0.2s;
+      width: 100%; padding: 12px 14px; background: var(--bg); color: var(--text);
+      border: 1px solid var(--border); border-radius: 10px; font-size: 1rem;
+      appearance: none; cursor: pointer; transition: border-color 0.2s;
     }
-
-    .lang-group select:focus {
-      outline: none;
-      border-color: var(--green);
-    }
+    .lang-group select:focus { outline: none; border-color: var(--green); }
 
     .swap-btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      width: 40px;
-      height: 40px;
-      background: var(--bg);
-      border: 1px solid var(--border);
-      border-radius: 50%;
-      color: var(--text);
-      font-size: 1.2rem;
-      cursor: pointer;
-      margin: 8px 0;
-      transition: background 0.2s;
+      display: inline-flex; align-items: center; justify-content: center;
+      width: 40px; height: 40px; background: var(--bg);
+      border: 1px solid var(--border); border-radius: 50%; color: var(--text);
+      font-size: 1.2rem; cursor: pointer; margin: 8px 0; transition: background 0.2s;
     }
+    .swap-btn:hover { background: var(--border); }
 
-    .swap-btn:hover {
-      background: var(--border);
-    }
-
-    .duration-option {
-      display: flex;
-      gap: 10px;
-      margin-bottom: 20px;
-    }
-
-    .duration-btn {
-      flex: 1;
-      padding: 12px;
-      background: var(--bg);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      color: var(--text);
-      cursor: pointer;
-      text-align: center;
-      transition: all 0.2s;
-      font-size: 0.85rem;
-    }
-
-    .duration-btn .price {
-      display: block;
-      font-size: 1.1rem;
-      font-weight: 700;
-      color: var(--green);
-      margin-top: 4px;
-    }
-
-    .duration-btn.selected {
-      border-color: var(--green);
-      background: rgba(118, 190, 65, 0.08);
-    }
-
-    .duration-btn:hover {
-      border-color: var(--green-dark);
-    }
-
-    .start-btn {
-      width: 100%;
-      padding: 16px;
-      background: var(--green);
-      color: #000;
-      border: none;
-      border-radius: 12px;
-      font-size: 1.1rem;
-      font-weight: 700;
-      cursor: pointer;
-      transition: background 0.2s, transform 0.1s;
-    }
-
-    .start-btn:hover {
-      background: var(--green-dark);
-      transform: translateY(-1px);
-    }
-
-    .start-btn:active {
-      transform: translateY(0);
-    }
-
-    .start-btn:disabled {
-      opacity: 0.5;
-      cursor: not-allowed;
-      transform: none;
-    }
-
-    .pill {
-      display: inline-block;
-      padding: 4px 12px;
-      background: rgba(118, 190, 65, 0.12);
-      color: var(--green);
-      border-radius: 20px;
-      font-size: 0.75rem;
-      font-weight: 600;
-      margin-bottom: 16px;
-      text-transform: uppercase;
-      letter-spacing: 0.03em;
-    }
-
-    .features {
+    .pricing-grid {
       display: grid;
       grid-template-columns: 1fr 1fr 1fr;
       gap: 8px;
-      margin: 20px 0;
+      margin-bottom: 16px;
     }
 
+    .duration-btn {
+      padding: 10px 6px; background: var(--bg); border: 1px solid var(--border);
+      border-radius: 10px; color: var(--text); cursor: pointer; text-align: center;
+      transition: all 0.2s; font-size: 0.8rem;
+    }
+    .duration-btn .price {
+      display: block; font-size: 1rem; font-weight: 700; color: var(--green); margin-top: 3px;
+    }
+    .duration-btn .desc {
+      display: block; font-size: 0.65rem; color: var(--muted); margin-top: 2px;
+    }
+    .duration-btn.selected { border-color: var(--green); background: rgba(118, 190, 65, 0.08); }
+    .duration-btn:hover { border-color: var(--green-dark); }
+
+    .start-btn {
+      width: 100%; padding: 16px; background: var(--green); color: #000; border: none;
+      border-radius: 12px; font-size: 1.1rem; font-weight: 700; cursor: pointer;
+      transition: background 0.2s, transform 0.1s; margin-top: 4px;
+    }
+    .start-btn:hover { background: var(--green-dark); transform: translateY(-1px); }
+    .start-btn:active { transform: translateY(0); }
+    .start-btn:disabled { opacity: 0.5; cursor: not-allowed; transform: none; }
+
+    .pill {
+      display: inline-block; padding: 4px 12px; background: rgba(118, 190, 65, 0.12);
+      color: var(--green); border-radius: 20px; font-size: 0.75rem; font-weight: 600;
+      margin-bottom: 16px; text-transform: uppercase; letter-spacing: 0.03em;
+    }
+
+    .features { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; margin: 20px 0; }
     .feature {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 12px 8px;
-      font-size: 0.75rem;
-      color: var(--muted);
+      background: var(--card); border: 1px solid var(--border); border-radius: 10px;
+      padding: 12px 8px; font-size: 0.75rem; color: var(--muted);
     }
+    .feature .icon { font-size: 1.2rem; display: block; margin-bottom: 4px; }
 
-    .feature .icon {
-      font-size: 1.2rem;
-      display: block;
-      margin-bottom: 4px;
-    }
-
-    .footer {
-      margin-top: 32px;
-      font-size: 0.8rem;
-      color: var(--muted);
-    }
-
-    .footer a {
-      color: var(--green);
-      text-decoration: none;
-    }
+    .footer { margin-top: 24px; font-size: 0.8rem; color: var(--muted); }
+    .footer a { color: var(--green); text-decoration: none; }
 
     .privacy-badge {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-      background: rgba(118, 190, 65, 0.06);
-      border: 1px solid rgba(118, 190, 65, 0.2);
-      border-radius: 8px;
-      padding: 8px 12px;
-      font-size: 0.75rem;
-      color: var(--green);
-      margin-top: 12px;
+      display: flex; align-items: center; justify-content: center; gap: 6px;
+      background: rgba(118, 190, 65, 0.06); border: 1px solid rgba(118, 190, 65, 0.2);
+      border-radius: 8px; padding: 8px 12px; font-size: 0.75rem; color: var(--green); margin-top: 12px;
     }
 
     .error-msg {
-      background: rgba(255, 59, 48, 0.1);
-      border: 1px solid rgba(255, 59, 48, 0.3);
-      border-radius: 10px;
-      padding: 12px;
-      color: #ff3b30;
-      font-size: 0.85rem;
-      margin-top: 12px;
-      display: none;
+      background: rgba(255, 59, 48, 0.1); border: 1px solid rgba(255, 59, 48, 0.3);
+      border-radius: 10px; padding: 12px; color: #ff3b30; font-size: 0.85rem; margin-top: 12px; display: none;
     }
-
-    .error-msg.visible {
-      display: block;
-    }
+    .error-msg.visible { display: block; }
 
     .spinner {
-      display: inline-block;
-      width: 16px;
-      height: 16px;
-      border: 2px solid rgba(0,0,0,0.2);
-      border-top-color: #000;
-      border-radius: 50%;
-      animation: spin 0.6s linear infinite;
-      vertical-align: middle;
-      margin-right: 6px;
+      display: inline-block; width: 16px; height: 16px;
+      border: 2px solid rgba(0,0,0,0.2); border-top-color: #000; border-radius: 50%;
+      animation: spin 0.6s linear infinite; vertical-align: middle; margin-right: 6px;
     }
-
     @keyframes spin { to { transform: rotate(360deg); } }
+
+    .pricing-label { font-size: 0.8rem; color: var(--muted); margin-bottom: 8px; text-align: left; }
   </style>
 </head>
 <body>
@@ -281,7 +136,7 @@
     <div class="logo">TranslateUs <span>by Totus Life Services</span></div>
     <p class="tagline">Real-time voice translation. Nothing is stored.</p>
 
-    <div class="pill">🔒 Zero data retention · No account needed</div>
+    <div class="pill">🔒 Zero data retention · No account needed · Add time mid-call</div>
 
     <div class="card">
       <h2>Start a translation session</h2>
@@ -310,41 +165,23 @@
         </select>
       </div>
 
-      <div class="duration-option">
-        <button class="duration-btn selected" data-price="3.99" data-duration="15">
-          15 min
-          <span class="price">$3.99</span>
-        </button>
-        <button class="duration-btn" data-price="6.99" data-duration="30">
-          30 min
-          <span class="price">$6.99</span>
-        </button>
+      <div class="pricing-label">Select duration — add more time during your session if needed</div>
+      <div class="pricing-grid" id="pricing-grid">
+        <!-- Filled by JavaScript -->
       </div>
 
       <div class="error-msg" id="error-msg"></div>
-
-      <button class="start-btn" id="start-btn">
-        Start translation session
-      </button>
+      <button class="start-btn" id="start-btn" disabled>Select a duration to start</button>
     </div>
 
     <div class="features">
-      <div class="feature">
-        <span class="icon">🔐</span>
-        End-to-end encrypted
-      </div>
-      <div class="feature">
-        <span class="icon">🗑️</span>
-        Nothing stored
-      </div>
-      <div class="feature">
-        <span class="icon">🇨🇦</span>
-        Canadian servers
-      </div>
+      <div class="feature"><span class="icon">🔐</span>Encrypted</div>
+      <div class="feature"><span class="icon">🗑️</span>Nothing stored</div>
+      <div class="feature"><span class="icon">🇨🇦</span>Canada servers</div>
     </div>
 
     <div class="privacy-badge">
-      ⚕️ Consent-first · Zero data retention · Brought to you by Totus Life Services
+      ⚕️ Consent-first · Zero data retention · Add time without disconnecting
     </div>
 
     <div class="footer">
@@ -353,85 +190,101 @@
   </div>
 
   <script>
-    const fromSelect = document.getElementById('lang-from');
-    const toSelect = document.getElementById('lang-to');
-    const swapBtn = document.getElementById('swap-btn');
-    const durationBtns = document.querySelectorAll('.duration-btn');
+    // ─── Pricing ──────────────────────────────────────────────────────
+    const PRICING = [
+      { mins: 5,  price: '$1.99',  desc: 'Quick check-in' },
+      { mins: 10, price: '$2.99',  desc: 'Brief' },
+      { mins: 15, price: '$3.99',  desc: 'Standard visit' },
+      { mins: 20, price: '$4.99',  desc: 'Extended' },
+      { mins: 25, price: '$5.99',  desc: 'Full session' },
+      { mins: 30, price: '$6.99',  desc: 'Deep conversation' },
+      { mins: 45, price: '$9.99',  desc: 'Comprehensive' },
+      { mins: 60, price: '$12.99', desc: 'Extended care' },
+      { mins: 120, price: '$24.99', desc: 'Full coverage' },
+    ];
+
+    const SELECTED_DURATION = { mins: 15 };
+    const pricingGrid = document.getElementById('pricing-grid');
     const startBtn = document.getElementById('start-btn');
     const errorMsg = document.getElementById('error-msg');
 
-    // Swap languages
-    swapBtn.addEventListener('click', () => {
-      const tmp = fromSelect.value;
-      fromSelect.value = toSelect.value;
-      toSelect.value = tmp;
-    });
-
-    // Duration selection
-    durationBtns.forEach(btn => {
+    PRICING.forEach((opt) => {
+      const btn = document.createElement('button');
+      btn.className = 'duration-btn' + (opt.mins === 15 ? ' selected' : '');
+      btn.dataset.mins = opt.mins;
+      btn.innerHTML = `${opt.desc}<span class="price">${opt.price}</span><span class="desc">${opt.mins} min</span>`;
       btn.addEventListener('click', () => {
-        durationBtns.forEach(b => b.classList.remove('selected'));
+        document.querySelectorAll('.duration-btn').forEach(b => b.classList.remove('selected'));
         btn.classList.add('selected');
+        SELECTED_DURATION.mins = opt.mins;
+        startBtn.disabled = false;
+        startBtn.textContent = `Start session — ${opt.price}`;
       });
+      pricingGrid.appendChild(btn);
+    });
+    startBtn.textContent = 'Start session — $3.99';
+
+    // ─── Language ─────────────────────────────────────────────────────
+    const fromSelect = document.getElementById('lang-from');
+    const toSelect = document.getElementById('lang-to');
+    const swapBtn = document.getElementById('swap-btn');
+
+    swapBtn.addEventListener('click', () => {
+      const tmp = fromSelect.value; fromSelect.value = toSelect.value; toSelect.value = tmp;
     });
 
-    // Prevent selecting same language
     [fromSelect, toSelect].forEach(select => {
       select.addEventListener('change', () => {
         if (fromSelect.value === toSelect.value) {
           errorMsg.textContent = 'Please select two different languages.';
-          errorMsg.classList.add('visible');
+          errorMsg.classList.add('visible'); startBtn.disabled = true;
         } else {
-          errorMsg.classList.remove('visible');
+          errorMsg.classList.remove('visible'); startBtn.disabled = false;
         }
       });
     });
 
-    // Start session
+    // ─── Start ────────────────────────────────────────────────────────
     startBtn.addEventListener('click', async () => {
       if (fromSelect.value === toSelect.value) {
         errorMsg.textContent = 'Please select two different languages.';
-        errorMsg.classList.add('visible');
-        return;
+        errorMsg.classList.add('visible'); return;
       }
 
-      const selectedDuration = document.querySelector('.duration-btn.selected');
-      const price = selectedDuration.dataset.price;
-      const duration = selectedDuration.dataset.duration;
-      const fromLang = fromSelect.value;
-      const toLang = toSelect.value;
-
+      const mins = SELECTED_DURATION.mins;
       startBtn.disabled = true;
       startBtn.innerHTML = '<span class="spinner"></span> Opening payment...';
 
-      // Generate a unique session ID
       const sessionId = 'tu-' + Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 6);
 
-      // Build Stripe Payment Link URL with redirect
-      // Payment Link IDs (create these in Stripe Dashboard):
-      // 15 min = price_XXXX15
-      // 30 min = price_XXXX30
-      // For MVP, we'll use a direct link approach
-      const priceId = duration === '15' ? 'price_15min' : 'price_30min';
-
-      // Redirect to Stripe Payment Link
-      // NOTE: Replace these with real Stripe Payment Link URLs after creating them
-      const stripeLinks = {
-        '15': 'https://buy.stripe.com/15min_dummy',  // Replace with real link
-        '30': 'https://buy.stripe.com/30min_dummy',  // Replace with real link
-      };
-
-      // Store session details for after payment redirect
       sessionStorage.setItem('translateus_session', JSON.stringify({
-        id: sessionId,
-        from: fromLang,
-        to: toLang,
-        duration: duration,
-        timestamp: new Date().toISOString(),
+        id: sessionId, from: fromSelect.value, to: toSelect.value,
+        duration: mins, timestamp: new Date().toISOString(),
       }));
 
-      // Redirect to Stripe Payment Link
-      window.location.href = stripeLinks[duration] + '?prefilled_email=&client_reference_id=' + sessionId;
+      // ⚠️ Replace these with real Stripe Payment Link URLs after creating them in Dashboard
+      const STRIPE_LINKS = {
+        5: 'https://buy.stripe.com/5min_dummy',
+        10: 'https://buy.stripe.com/10min_dummy',
+        15: 'https://buy.stripe.com/15min_dummy',
+        20: 'https://buy.stripe.com/20min_dummy',
+        25: 'https://buy.stripe.com/25min_dummy',
+        30: 'https://buy.stripe.com/30min_dummy',
+        45: 'https://buy.stripe.com/45min_dummy',
+        60: 'https://buy.stripe.com/60min_dummy',
+        120: 'https://buy.stripe.com/120min_dummy',
+      };
+
+      const link = STRIPE_LINKS[mins];
+      if (!link || link.includes('dummy')) {
+        errorMsg.textContent = 'Stripe Payment Links not yet created — set them up in Stripe Dashboard first.';
+        errorMsg.classList.add('visible');
+        startBtn.disabled = false;
+        startBtn.textContent = 'Start session';
+        return;
+      }
+
+      window.location.href = link + '?client_reference_id=' + sessionId;
     });
   </script>
 </body>
