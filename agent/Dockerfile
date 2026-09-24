@@ -16,4 +16,4 @@ COPY agent/translateus_agent.py .
 HEALTHCHECK --interval=30s --timeout=10s --start-period=10s --retries=3 \
     CMD python -c "import livekit; print('ok')" || exit 1
 
-CMD ["python", "translateus_agent.py"]
+CMD ["python", "translateus_agent.py", "start"]
