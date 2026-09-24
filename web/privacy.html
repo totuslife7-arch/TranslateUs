@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Privacy Policy — TranslateUs by Totus Life Services</title>
+  <meta name="description" content="TranslateUs Privacy Policy — Zero data retention, Canada servers, consent-first translation." />
+  <style>
+    :root {
+      --green: #76BE41; --green-dark: #5a9e2e;
+      --bg: #0f0f0f; --card: #1a1a1a; --text: #f5f5f5; --muted: #999; --border: #333;
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: var(--bg); color: var(--text); padding: 40px 20px;
+    }
+    .container { max-width: 720px; margin: 0 auto; }
+    .logo { font-size: 1.5rem; font-weight: 800; color: var(--green); margin-bottom: 4px; }
+    .logo span { font-weight: 300; color: var(--muted); font-size: 0.85rem; }
+    h1 { font-size: 1.6rem; margin: 24px 0 8px; color: var(--green); }
+    .effective { color: var(--muted); font-size: 0.85rem; margin-bottom: 28px; }
+    h2 { font-size: 1.1rem; margin: 28px 0 10px; color: var(--green); }
+    h3 { font-size: 0.95rem; margin: 20px 0 8px; color: var(--text); }
+    p, li { font-size: 0.9rem; line-height: 1.7; color: var(--muted); margin-bottom: 12px; }
+    ul, ol { padding-left: 20px; margin-bottom: 16px; }
+    li { margin-bottom: 6px; }
+    strong { color: var(--text); }
+    .card {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 12px; padding: 20px; margin-bottom: 20px;
+    }
+    .card h3 { margin-top: 0; }
+    .footer { margin-top: 40px; font-size: 0.8rem; color: var(--muted); border-top: 1px solid var(--border); padding-top: 20px; }
+    .footer a { color: var(--green); text-decoration: none; }
+    .back-link { display: inline-block; margin-bottom: 20px; color: var(--green); text-decoration: none; font-size: 0.9rem; }
+    .back-link:hover { text-decoration: underline; }
+    .highlight { background: rgba(118, 190, 65, 0.08); border-left: 3px solid var(--green); padding: 12px 16px; margin: 16px 0; border-radius: 0 8px 8px 0; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="logo">TranslateUs <span>by Totus Life Services</span></div>
+    <a href="/" class="back-link">← Back to TranslateUs</a>
+
+    <h1>Privacy Policy</h1>
+    <p class="effective"><strong>Effective date:</strong> September 24, 2026<br><strong>Last updated:</strong> September 24, 2026</p>
+
+    <p>TranslateUs is a real-time voice translation service operated by <strong>Totus Life Services Inc.</strong> ("we", "our", "us"). This Privacy Policy explains what information we collect, how it is used, and your rights regarding your data. <strong>TranslateUs is designed as a privacy-first, zero-data-retention service.</strong></p>
+
+    <div class="highlight">
+      <strong>TL;DR:</strong> We do not record, store, or retain your conversations. Audio, transcripts, and translation outputs are processed in real time and immediately discarded. We have no database, no storage, and no accounts. Session data lives only in memory and is destroyed within 60 seconds of the session ending. We use third-party services (LiveKit, Stripe, Telnyx, Fly.io) that operate under their own privacy commitments — each is listed below.
+    </div>
+
+    <h2>1. What TranslateUs Is</h2>
+    <p>TranslateUs is a pay-as-you-go, real-time voice translation service. Two people who speak different languages can have a natural conversation — an AI agent translates between them in real time. The service is accessible via:</p>
+    <ul>
+      <li><strong>Web app</strong> at translateus.totuslife.org (browser-based)</li>
+      <li><strong>Phone call</strong> via a Canadian telephone number (PSTN)</li>
+    </ul>
+    <p><strong>No account, registration, or login is required.</strong> We do not know who you are. You use the service, pay per session via Stripe, and that's it — nothing is linked to your identity.</p>
+
+    <h2>2. Information We Collect</h2>
+
+    <h3>2.1 Audio & Voice Data (Real-Time Only — Never Stored)</h3>
+    <p>When you use TranslateUs, your speech is captured by the microphone and streamed to our AI translator agent for <strong>real-time processing only</strong>. Each utterance is:</p>
+    <ol>
+      <li>Transcribed by <strong>Deepgram Nova-3</strong> (speech-to-text, accessed through LiveKit Inference)</li>
+      <li>Translated by <strong>OpenAI GPT-4o-mini</strong> (large language model, accessed through LiveKit Inference)</li>
+      <li>Synthesized back to speech by <strong>Cartesia Sonic-3</strong> (text-to-speech, accessed through LiveKit Inference)</li>
+    </ol>
+    <p><strong>We permanently retain zero audio, transcript, or translation data.</strong></p>
+    <ul>
+      <li>Audio is never recorded to disk</li>
+      <li>Transcripts are never saved</li>
+      <li>Translation outputs are never stored</li>
+      <li>The agent has no database and no persistent storage of any kind</li>
+      <li>Inference model providers (Deepgram, OpenAI, Cartesia) operate in <strong>zero data retention (ZDR) mode</strong> — they do not log or retain your inputs for training or any other purpose</li>
+    </ul>
+
+    <h3>2.2 Payment Information (Handled by Stripe)</h3>
+    <p>Payments are processed entirely by <strong>Stripe</strong>, a PCI DSS Level 1 certified payment processor. We use Stripe Checkout Sessions and Stripe Payment Links. What we receive:</p>
+    <ul>
+      <li><strong>We receive:</strong> payment confirmation, amount paid, session ID (a random identifier we generate), and payment timestamp</li>
+      <li><strong>We never see:</strong> full credit card numbers, bank account details, billing addresses, or Apple Pay / Google Pay credentials — these go directly to Stripe</li>
+      <li><strong>Stripe receives:</strong> per their Privacy Policy, including transaction amount, timestamp, device data, and IP address</li>
+    </ul>
+    <p>We do not store payment details on our servers. All payment data is handled by Stripe under their privacy and security framework.</p>
+
+    <h3>2.3 Telephone Call Data (Telnyx)</h3>
+    <p>When you call in via phone, your call is routed through <strong>Telnyx</strong>, a Canadian/US telecommunications provider:</p>
+    <ul>
+      <li>Your phone number (caller ID) is visible to Telnyx for call routing purposes</li>
+      <li>Call metadata (timestamp, duration, originating number) passes through Telnyx's systems</li>
+      <li>Telnyx does not record or store call audio — we have configured zero recording</li>
+      <li>Telnyx operates under its own privacy and data processing commitments</li>
+    </ul>
+
+    <h3>2.4 Technical Data</h3>
+    <p>Our hosting provider <strong>Fly.io</strong> (Toronto, Canada region) and content delivery network <strong>Cloudflare</strong> may process standard technical data:</p>
+    <ul>
+      <li>IP address (temporary, for routing and basic abuse prevention)</li>
+      <li>Browser/device type (standard HTTP headers)</li>
+      <li>Web page requested</li>
+      <li>Timestamp of request</li>
+    </ul>
+    <p>We do not use cookies, tracking pixels, analytics scripts, or any form of user tracking on our web pages. We do not use advertising networks.</p>
+
+    <h2>3. How We Use Information</h2>
+    <p>Any information processed during a TranslateUs session is used <strong>solely for the purpose of real-time translation</strong> and is immediately discarded. Specifically:</p>
+    <ul>
+      <li><strong>Audio → translation:</strong> Processed in real time, discarded after each utterance is translated</li>
+      <li><strong>Payment data:</strong> Used only to confirm payment and enable the session</li>
+      <li><strong>Call routing data:</strong> Used only to connect your phone call to the translation agent</li>
+    </ul>
+    <p>We do not use your data for training, analytics, profiling, marketing, or any purpose beyond providing the translation service.</p>
+
+    <h2>4. Data Retention</h2>
+    <p><strong>TranslateUs has zero data retention by design.</strong></p>
+    <ul>
+      <li><strong>Audio:</strong> Never recorded or stored</li>
+      <li><strong>Transcripts:</strong> Never saved</li>
+      <li><strong>Conversation history:</strong> Not kept</li>
+      <li><strong>Session data:</strong> Lives only in server memory during an active session; rooms auto-destroy after 60 seconds of inactivity</li>
+      <li><strong>Payment records:</strong> Stored by Stripe on their systems (we retain only the minimum transaction confirmation needed to verify payment)</li>
+      <li><strong>Logs:</strong> Minimal operational logs may exist temporarily on Fly.io infrastructure but contain no conversation content, audio, or personally identifiable information beyond anonymous request metadata</li>
+    </ul>
+
+    <h2>5. Data Sharing & Third-Party Service Providers</h2>
+    <p>TranslateUs uses the following third-party services to operate. Each processes data only as necessary to provide their service and has its own privacy commitments:</p>
+
+    <table style="width:100%; border-collapse: collapse; font-size:0.85rem; margin: 16px 0;">
+      <tr style="border-bottom: 1px solid var(--border);">
+        <th style="padding: 8px 12px; text-align: left; color: var(--green);">Service</th>
+        <th style="padding: 8px 12px; text-align: left; color: var(--green);">Purpose</th>
+        <th style="padding: 8px 12px; text-align: left; color: var(--green);">Data Region</th>
+        <th style="padding: 8px 12px; text-align: left; color: var(--green);">ZDR?</th>
+      </tr>
+      <tr style="border-bottom: 1px solid var(--border);">
+        <td style="padding: 8px 12px;"><strong>LiveKit Cloud</strong></td>
+        <td style="padding: 8px 12px;">Real-time audio/video routing, AI model inference (STT, LLM, TTS)</td>
+        <td style="padding: 8px 12px;">Canada (canada.rtc.livekit.cloud)</td>
+        <td style="padding: 8px 12px;">✅ Yes</td>
+      </tr>
+      <tr style="border-bottom: 1px solid var(--border);">
+        <td style="padding: 8px 12px;"><strong>Deepgram</strong> (via LiveKit)</td>
+        <td style="padding: 8px 12px;">Speech-to-text (Nova-3 model)</td>
+        <td style="padding: 8px 12px;">Canada (LiveKit region)</td>
+        <td style="padding: 8px 12px;">✅ Yes</td>
+      </tr>
+      <tr style="border-bottom: 1px solid var(--border);">
+        <td style="padding: 8px 12px;"><strong>OpenAI</strong> (via LiveKit)</td>
+        <td style="padding: 8px 12px;">Language model translation (GPT-4o-mini)</td>
+        <td style="padding: 8px 12px;">Canada (LiveKit region)</td>
+        <td style="padding: 8px 12px;">✅ Yes</td>
+      </tr>
+      <tr style="border-bottom: 1px solid var(--border);">
+        <td style="padding: 8px 12px;"><strong>Cartesia</strong> (via LiveKit)</td>
+        <td style="padding: 8px 12px;">Text-to-speech (Sonic-3 model)</td>
+        <td style="padding: 8px 12px;">Canada (LiveKit region)</td>
+        <td style="padding: 8px 12px;">✅ Yes</td>
+      </tr>
+      <tr style="border-bottom: 1px solid var(--border);">
+        <td style="padding: 8px 12px;"><strong>Stripe</strong></td>
+        <td style="padding: 8px 12px;">Payment processing (Checkout Sessions)</td>
+        <td style="padding: 8px 12px;">Multiple regions (PCI DSS)</td>
+        <td style="padding: 8px 12px;">N/A</td>
+      </tr>
+      <tr style="border-bottom: 1px solid var(--border);">
+        <td style="padding: 8px 12px;"><strong>Telnyx</strong></td>
+        <td style="padding: 8px 12px;">SIP trunking / PSTN phone call routing</td>
+        <td style="padding: 8px 12px;">Canada / US</td>
+        <td style="padding: 8px 12px;">N/A (no recording)</td>
+      </tr>
+      <tr>
+        <td style="padding: 8px 12px;"><strong>Fly.io</strong></td>
+        <td style="padding: 8px 12px;">Hosting (web app + agent + webhook)</td>
+        <td style="padding: 8px 12px;">Toronto, Canada (yyz)</td>
+        <td style="padding: 8px 12px;">N/A</td>
+      </tr>
+    </table>
+
+    <p><strong>We do not sell, rent, or share your personal information with any third party for their own purposes.</strong> We only share data with these service providers as necessary to operate TranslateUs, under contracts requiring them to protect your data.</p>
+
+    <h2>6. Encryption & Security</h2>
+    <ul>
+      <li><strong>Web sessions:</strong> Audio is encrypted in transit via WebRTC (DTLS-SRTP). The translator agent participates in the encrypted room — it is a "trusted listener" that decrypts audio to translate and re-encrypts the translation. This is disclosed in the in-session consent prompt.</li>
+      <li><strong>Phone (PSTN) calls:</strong> Traditional telephone networks do not support end-to-end encryption. Audio is encrypted between Telnyx and LiveKit (TLS), but the PSTN segment is unencrypted by design. This is inherent to the telephone network and cannot be changed.</li>
+      <li><strong>Website:</strong> All web pages are served over HTTPS (TLS).</li>
+      <li><strong>Payments:</strong> All payment data is encrypted by Stripe using PCI DSS-compliant security measures.</li>
+      <li><strong>API communication:</strong> All server-to-server communication uses TLS encryption.</li>
+    </ul>
+
+    <h2>7. Consent</h2>
+    <p>TranslateUs is <strong>consent-first by design</strong>. When you begin a session, the translator agent will greet you and explicitly ask for your consent to provide translation services. The agent says:</p>
+    <div class="highlight">
+      <em>"This is TranslateUs by Totus Life Services. This conversation is being translated in real time. Nothing said here is recorded or stored anywhere. Do you consent to use translation for this conversation? Say yes or no."</em>
+    </div>
+    <p>Translation begins only after you verbally consent. If you or any participant does not consent, the session ends immediately with no translation performed.</p>
+
+    <h2>8. Children's Privacy</h2>
+    <p>TranslateUs is not directed at children under 13. We do not knowingly collect information from children. Because we do not store any user data at all, the concept of "collecting" does not apply — but if a child were to use the service, their conversation data is subject to the same zero-retention policy as all other users.</p>
+
+    <h2>9. Data Subject Rights</h2>
+    <p>Under Canadian privacy law (PIPEDA) and applicable provincial laws, you have rights regarding your personal information. However, because TranslateUs <strong>does not store or retain any personal information</strong>, there is effectively nothing to access, correct, or delete. Specifically:</p>
+    <ul>
+      <li><strong>Right of access:</strong> There is no stored data to provide</li>
+      <li><strong>Right of rectification:</strong> There is no stored data to correct</li>
+      <li><strong>Right of erasure:</strong> All data is automatically "erased" in real time — nothing persists</li>
+      <li><strong>Right to data portability:</strong> There is no stored data to export</li>
+    </ul>
+    <p>If you have questions about how your data is handled, you may contact us at the address below.</p>
+
+    <h2>10. Third-Party Privacy Policies</h2>
+    <p>We encourage you to review the privacy policies of the third-party services we use:</p>
+    <ul>
+      <li><strong>LiveKit Cloud:</strong> <a href="https://livekit.io/privacy" target="_blank" rel="noopener" style="color:var(--green);">livekit.io/privacy</a></li>
+      <li><strong>Deepgram:</strong> <a href="https://deepgram.com/privacy" target="_blank" rel="noopener" style="color:var(--green);">deepgram.com/privacy</a></li>
+      <li><strong>OpenAI:</strong> <a href="https://openai.com/privacy" target="_blank" rel="noopener" style="color:var(--green);">openai.com/privacy</a></li>
+      <li><strong>Cartesia:</strong> <a href="https://cartesia.ai/privacy" target="_blank" rel="noopener" style="color:var(--green);">cartesia.ai/privacy</a></li>
+      <li><strong>Stripe:</strong> <a href="https://stripe.com/privacy" target="_blank" rel="noopener" style="color:var(--green);">stripe.com/privacy</a></li>
+      <li><strong>Telnyx:</strong> <a href="https://telnyx.com/privacy-policy" target="_blank" rel="noopener" style="color:var(--green);">telnyx.com/privacy-policy</a></li>
+      <li><strong>Fly.io:</strong> <a href="https://fly.io/legal/privacy-policy" target="_blank" rel="noopener" style="color:var(--green);">fly.io/legal/privacy-policy</a></li>
+      <li><strong>Cloudflare:</strong> <a href="https://cloudflare.com/privacy" target="_blank" rel="noopener" style="color:var(--green);">cloudflare.com/privacy</a></li>
+    </ul>
+
+    <h2>11. Changes to This Policy</h2>
+    <p>We may update this Privacy Policy from time to time. Changes will be posted on this page with an updated "Effective date." Material changes will be noted on the TranslateUs website.</p>
+
+    <h2>12. Contact & Legal Entity</h2>
+    <p>TranslateUs is operated by:</p>
+    <p>
+      <strong>Totus Life Services Inc.</strong><br>
+      Contact: <a href="mailto:support@totuslife.org" style="color:var(--green);">support@totuslife.org</a><br>
+      Website: <a href="https://totuslife.org" target="_blank" rel="noopener" style="color:var(--green);">totuslife.org</a>
+    </p>
+    <p>For privacy-related inquiries, contact us at support@totuslife.org. We will respond within 30 days.</p>
+
+    <h2>13. Governing Law</h2>
+    <p>This Privacy Policy is governed by the laws of the Province of British Columbia and the federal laws of Canada applicable therein. TranslateUs routes all data through Canadian servers and is designed to comply with PIPEDA (Personal Information Protection and Electronic Documents Act).</p>
+
+    <div class="footer">
+      <p><a href="/">TranslateUs</a> by <a href="https://totuslife.org" target="_blank" rel="noopener">Totus Life Services Inc.</a> — Real-time voice translation. Nothing is stored.</p>
+      <p style="margin-top: 4px;"><a href="/terms.html">Terms of Service</a> · <a href="/privacy.html">Privacy Policy</a></p>
+    </div>
+  </div>
+</body>
+</html>

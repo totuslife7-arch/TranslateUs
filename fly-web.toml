@@ -1,21 +1,17 @@
-# fly.toml app configuration file generated for totus-translateus-web on 2026-09-23T04:44:54-07:00
-#
-# See https://fly.io/docs/reference/configuration/ for information about how to use this file.
-#
+# fly.toml app for totus-translateus-web — static HTML via Nginx
 
 app = 'totus-translateus-web'
 primary_region = 'yyz'
+
+[build]
+  dockerfile = 'web/Dockerfile'
 
 [http_service]
   internal_port = 80
   force_https = true
 
 [[vm]]
-  memory = '1gb'
+  memory = '512mb'
   cpu_kind = 'shared'
   cpus = 1
-  memory_mb = 1024
-
-[[statics]]
-  guest_path = '/app'
-  url_prefix = '/'
+  memory_mb = 512

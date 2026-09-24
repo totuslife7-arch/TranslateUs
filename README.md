@@ -98,6 +98,8 @@ fly certs add translateus.totuslife.org
 - Transcripts: never stored
 - Sessions auto-destroy after 60s empty
 - Agent has no database, no storage
+- **[Privacy Policy](/web/privacy.html) at https://translateus.totuslife.org/privacy.html**
+- **[Terms of Service](/web/terms.html) at https://translateus.totuslife.org/terms.html**
 
 ## License
 
