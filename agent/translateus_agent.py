@@ -29,9 +29,7 @@ async def entrypoint(ctx: JobContext):
     )
 
     await session.start(agent=agent, room=ctx.room)
-    await session.generate_reply(
-        instructions="Greet the caller: 'TranslateUs. I will translate for you. What language do you speak?'"
-    )
+    await session.say("TranslateUs. I will translate for you. What language do you speak?")
 
 if __name__ == "__main__":
     cli.run_app(server)
